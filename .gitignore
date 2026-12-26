@@ -1,0 +1,5 @@
+# The raw files are large. Anyone can download them from the source in the README.
+data/raw/*.csv
+.env
+.venv/
+__pycache__/
