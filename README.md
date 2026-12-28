@@ -2,7 +2,7 @@
 
 **Answer:** Dubai Production City, at 9.3% gross yield, against 6.4% for the median of 62 areas. A typical ready 1-bedroom there costs about AED 650,000.
 
-**Dashboard:** open [`dashboard/index.html`](dashboard/index.html) in a browser.
+**[Open the live dashboard](https://visxnu.github.io/dubai-buy-to-let/dashboard/)**
 
 ![Dashboard: areas ranked by gross yield, and price against yield](dashboard/dashboard.png)
 
