@@ -1,9 +1,10 @@
 """Load the Dubai Land Department CSV files into PostgreSQL.
 
 Usage:
-    python load_data.py
+    python load_data.py                 the real files, from data/raw
+    python load_data.py data/sample     the small made-up files
 
-It reads every data/raw/transactions*.csv and data/raw/rents*.csv file and
+It reads every transactions*.csv and rents*.csv file in the folder and
 loads them, unchanged, into the tables raw.transactions and raw.rents.
 Every column is stored as text. Cleaning happens later, in sql/01_clean.sql,
 so the original data is never altered.
@@ -43,10 +44,10 @@ def read_header(path):
         return [name.strip().lower() for name in next(csv.reader(f), [])]
 
 
-def load(conn, table):
-    files = sorted(RAW_DIR.glob(f"{table}*.csv"))
+def load(conn, table, folder=RAW_DIR):
+    files = sorted(folder.glob(f"{table}*.csv"))
     if not files:
-        sys.exit(f"No {table}*.csv file found in {RAW_DIR}")
+        sys.exit(f"No {table}*.csv file found in {folder}")
 
     header = read_header(files[0])
     missing = REQUIRED[table] - set(header)
@@ -82,6 +83,7 @@ def load(conn, table):
 
 
 def main():
+    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else RAW_DIR
     password = os.environ.get("PGPASSWORD") or getpass.getpass("PostgreSQL password: ")
     with psycopg.connect(
         host=os.environ.get("PGHOST", "localhost"),
@@ -93,7 +95,7 @@ def main():
         conn.execute("CREATE SCHEMA IF NOT EXISTS raw")
         for table in REQUIRED:
             print(f"Loading {table}")
-            load(conn, table)
+            load(conn, table, folder)
     print("Done. Next: run sql/01_clean.sql in pgAdmin.")
 
 

@@ -41,7 +41,22 @@ Official open data from the [Dubai Land Department](https://dubailand.gov.ae/en/
 3. `pip install -r requirements.txt`, then `python load_data.py`.
 4. Run `sql/01_clean.sql`, then `sql/03_answers.sql`. The questions alone are in `sql/02_questions.sql`.
 
+### Try it without the big files
+`data/sample/` has two small files with **made-up** areas, buildings and prices. Load them into a separate database, because loading replaces the raw tables:
+
+1. Create a database called `dubai_sample`, and set the `PGDATABASE` environment variable to that name.
+2. `python load_data.py data/sample`, then run `sql/01_clean.sql` and `sql/03_answers.sql` in it.
+
+Sample Gardens should come first at 8.0%, and Sample Marina second at 5.0%.
+
+## Tests
+`pip install -r requirements-dev.txt`, then `python -m pytest`. The 7 tests run the real SQL files on the sample in a temporary PostgreSQL database, and GitHub runs them on every push. They check that:
+- mortgages, villas, offices, typing mistakes and repeated rows are removed
+- rents get the right area when the two files use different names
+- the yield matches an answer worked out by hand
+- mixing old and new buildings would put the wrong area first (12.5% instead of 5.0%), which is the mistake step 4 prevents
+
 ## Who did what
-I downloaded the data, set up the PostgreSQL database, and ran the loading and cleaning scripts. The scripts, SQL answers, dashboard and written findings were prepared with an AI assistant (Claude).
+I downloaded the data, set up the PostgreSQL database, and ran the loading and cleaning scripts. The scripts, SQL answers, dashboard, tests and written findings were prepared with an AI assistant (Claude).
 
 This is a portfolio project, not investment advice.
