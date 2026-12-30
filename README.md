@@ -57,6 +57,6 @@ Sample Gardens should come first at 8.0%, and Sample Marina second at 5.0%.
 - mixing old and new buildings would put the wrong area first (12.5% instead of 5.0%), which is the mistake step 4 prevents
 
 ## Who did what
-I downloaded the data, set up the PostgreSQL database, and ran the loading and cleaning scripts. The scripts, SQL answers, dashboard, tests and written findings were prepared with an AI assistant (Claude).
+I downloaded the data, set up the PostgreSQL database, and ran the loading and cleaning scripts. The scripts, SQL answers, dashboard, tests and written findings were prepared with an AI assistant.
 
 This is a portfolio project, not investment advice.
